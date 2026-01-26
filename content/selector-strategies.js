@@ -274,6 +274,13 @@ function extractHtmlContent(element) {
 }
 
 // Export for use in content script
+// Make functions globally available for use by jira-extractor.js
+if (typeof window !== 'undefined') {
+  window.extractField = extractField;
+  window.FIELD_STRATEGIES = FIELD_STRATEGIES;
+}
+
+// Also support module exports for potential future use
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { extractField, FIELD_STRATEGIES };
 }

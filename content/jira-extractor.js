@@ -7,8 +7,18 @@
  * Extract all Jira ticket data from the current page
  * @returns {Object} Extracted ticket data
  */
-function extractJiraData() {
+(function extractJiraData() {
   console.log('Starting Jira data extraction...');
+
+  // Check if extractField is available
+  if (typeof extractField === 'undefined') {
+    console.error('extractField function not found. Selector strategies may not be loaded.');
+    return {
+      success: false,
+      error: 'Selector strategies not loaded. Please try again.',
+      data: null
+    };
+  }
 
   const data = {
     // Required fields
@@ -57,9 +67,4 @@ function extractJiraData() {
     data: data,
     warnings: warnings
   };
-}
-
-// Return the extracted data
-// Note: This will be called via chrome.scripting.executeScript
-// which returns the last expression
-extractJiraData();
+})(); // Immediately invoke and return the result
