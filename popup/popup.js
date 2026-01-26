@@ -88,24 +88,15 @@ async function extractAndDisplay() {
 // Inject content scripts and extract data
 async function injectAndExtract(tabId) {
   try {
-    // Inject both scripts together to ensure they share the same execution context
-    // Files are executed in order: selector-strategies.js first, then jira-extractor.js
+    // Inject combined extraction script (includes both strategies and extractor)
     const results = await chrome.scripting.executeScript({
       target: { tabId: tabId },
-      files: [
-        'content/selector-strategies.js',
-        'content/jira-extractor.js'
-      ]
+      files: ['content/jira-extraction-combined.js']
     });
 
-    // Get the result from the last injected script (jira-extractor.js)
-    if (results && results.length > 0) {
-      // The last result will be from jira-extractor.js
-      const extractorResult = results[results.length - 1];
-
-      if (extractorResult && extractorResult.result) {
-        return extractorResult.result;
-      }
+    // Get the result from the injected script
+    if (results && results[0] && results[0].result) {
+      return results[0].result;
     }
 
     throw new Error('No data returned from extraction script');
