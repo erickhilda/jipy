@@ -4,27 +4,40 @@ A Chrome extension that extracts Jira ticket data and converts it to Markdown fo
 
 ## Development Status
 
-### Milestone 1: Foundation Complete ✓
+### Milestone 1: Foundation ✓
 
-Created basic extension structure:
 - Extension manifest (Manifest V3)
 - Popup UI with loading/error/success states
 - Placeholder icons
 - Basic Jira page detection
 
+### Milestone 2: Core Functionality ✓
+
+- Multi-strategy selector system (5 fallback levels)
+- Content script injection (dynamic)
+- Jira data extraction (all fields)
+- HTML to Markdown conversion
+- Markdown generation with YAML frontmatter
+- Copy to clipboard functionality
+- Download as .md file functionality
+- Error handling and user feedback
+- Warning messages for missing optional fields
+
 ### What Works Now
 
-- Extension can be loaded in Chrome
-- Popup opens when clicking the extension icon
-- Detects if current page is a Jira ticket
-- Shows appropriate messages for Jira vs non-Jira pages
+- ✓ Complete extraction of Jira tickets to Markdown
+- ✓ Supports both Jira Cloud and Data Center
+- ✓ Robust multi-strategy field detection
+- ✓ Copy button with clipboard API
+- ✓ Download button with proper filename
+- ✓ Preview in extension popup
+- ✓ Proper error messages and warnings
 
 ### Next Milestones
 
-- Milestone 2: Content script injection and data extraction
-- Milestone 3: Markdown generation and preview
-- Milestone 4: Copy/download functionality
-- Milestone 5: Testing and refinement
+- Milestone 3: Real-world testing and refinement
+- Milestone 4: Additional selector strategies based on testing
+- Milestone 5: Documentation and polish
 
 ## Installation (Development)
 

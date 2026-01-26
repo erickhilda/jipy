@@ -51,14 +51,197 @@ async function extractAndDisplay() {
       return;
     }
 
-    // TODO: Inject content scripts and extract data
-    // For now, show placeholder
-    showError('Content script injection not yet implemented. Next milestone will add this functionality.');
+    // Inject content scripts and extract data
+    const extractionResult = await injectAndExtract(tab.id);
+
+    if (!extractionResult.success) {
+      showError(extractionResult.error || 'Failed to extract ticket data');
+      return;
+    }
+
+    // Generate markdown
+    const markdown = await generateMarkdownFromData(extractionResult.data);
+
+    // Generate filename
+    const filename = generateFilename(extractionResult.data.ticketNumber);
+
+    // Display the result
+    displayMarkdown({
+      filename: filename,
+      warnings: extractionResult.warnings || []
+    }, markdown);
 
   } catch (err) {
     console.error('Extraction error:', err);
-    showError('An unexpected error occurred: ' + err.message);
+
+    // Provide helpful error messages
+    if (err.message.includes('Cannot access')) {
+      showError('Please refresh the page and try again. The extension needs permission to access this page.');
+    } else if (err.message.includes('Jira page structure')) {
+      showError('Unable to extract ticket data. The Jira page structure may have changed. Please try refreshing the page.');
+    } else {
+      showError('An unexpected error occurred: ' + err.message);
+    }
   }
+}
+
+// Inject content scripts and extract data
+async function injectAndExtract(tabId) {
+  try {
+    // First, inject the selector strategies library
+    await chrome.scripting.executeScript({
+      target: { tabId: tabId },
+      files: ['content/selector-strategies.js']
+    });
+
+    // Then inject the extractor script which uses the strategies
+    const results = await chrome.scripting.executeScript({
+      target: { tabId: tabId },
+      files: ['content/jira-extractor.js']
+    });
+
+    // Get the result from the last injected script
+    if (results && results[0] && results[0].result) {
+      return results[0].result;
+    }
+
+    throw new Error('No data returned from extraction script');
+
+  } catch (err) {
+    console.error('Script injection failed:', err);
+    throw new Error('Failed to inject content scripts: ' + err.message);
+  }
+}
+
+// Generate markdown from extracted data
+async function generateMarkdownFromData(data) {
+  // Load markdown generator functions
+  // Since we can't import modules directly in popup context,
+  // we'll inline the markdown generation here
+
+  return generateMarkdown(data);
+}
+
+// Inline markdown generation (copied from lib/markdown-generator.js)
+function generateMarkdown(data) {
+  const parts = [];
+
+  // Generate YAML frontmatter
+  parts.push('---');
+  parts.push(`ticket: ${data.ticketNumber || 'Unknown'}`);
+
+  if (data.type) {
+    parts.push(`type: ${data.type}`);
+  }
+
+  if (data.status) {
+    parts.push(`status: ${data.status}`);
+  }
+
+  if (data.priority) {
+    parts.push(`priority: ${data.priority}`);
+  }
+
+  if (data.assignee) {
+    parts.push(`assignee: ${data.assignee}`);
+  }
+
+  if (data.repositories) {
+    parts.push(`repositories: ${data.repositories}`);
+  }
+
+  parts.push('---');
+  parts.push('');
+
+  // Add title
+  parts.push(`# ${data.title || 'Untitled'}`);
+  parts.push('');
+
+  // Add description
+  parts.push('## Description');
+  parts.push('');
+
+  if (data.description) {
+    const markdownDescription = htmlToMarkdown(data.description);
+    parts.push(markdownDescription);
+  } else {
+    parts.push('_No description provided_');
+  }
+
+  parts.push('');
+
+  return parts.join('\n');
+}
+
+// Convert HTML to Markdown (basic implementation)
+function htmlToMarkdown(html) {
+  if (!html) return '';
+
+  let markdown = html;
+
+  // Convert headers
+  markdown = markdown.replace(/<h1[^>]*>(.*?)<\/h1>/gi, '# $1\n');
+  markdown = markdown.replace(/<h2[^>]*>(.*?)<\/h2>/gi, '## $1\n');
+  markdown = markdown.replace(/<h3[^>]*>(.*?)<\/h3>/gi, '### $1\n');
+  markdown = markdown.replace(/<h4[^>]*>(.*?)<\/h4>/gi, '#### $1\n');
+
+  // Convert bold
+  markdown = markdown.replace(/<strong[^>]*>(.*?)<\/strong>/gi, '**$1**');
+  markdown = markdown.replace(/<b[^>]*>(.*?)<\/b>/gi, '**$1**');
+
+  // Convert italic
+  markdown = markdown.replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*');
+  markdown = markdown.replace(/<i[^>]*>(.*?)<\/i>/gi, '*$1*');
+
+  // Convert code
+  markdown = markdown.replace(/<code[^>]*>(.*?)<\/code>/gi, '`$1`');
+
+  // Convert links
+  markdown = markdown.replace(/<a[^>]*href=["']([^"']*)["'][^>]*>(.*?)<\/a>/gi, '[$2]($1)');
+
+  // Convert lists
+  markdown = markdown.replace(/<li[^>]*>(.*?)<\/li>/gi, '- $1\n');
+  markdown = markdown.replace(/<ul[^>]*>|<\/ul>/gi, '\n');
+  markdown = markdown.replace(/<ol[^>]*>|<\/ol>/gi, '\n');
+
+  // Convert line breaks
+  markdown = markdown.replace(/<br[^>]*\/?>/gi, '\n');
+
+  // Convert paragraphs
+  markdown = markdown.replace(/<p[^>]*>(.*?)<\/p>/gi, '$1\n\n');
+
+  // Convert divs to line breaks
+  markdown = markdown.replace(/<div[^>]*>(.*?)<\/div>/gi, '$1\n');
+
+  // Remove remaining HTML tags
+  markdown = markdown.replace(/<[^>]+>/g, '');
+
+  // Decode HTML entities
+  markdown = markdown
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ');
+
+  // Clean up excessive line breaks
+  markdown = markdown.replace(/\n{3,}/g, '\n\n');
+
+  return markdown.trim();
+}
+
+// Generate safe filename
+function generateFilename(ticketNumber) {
+  if (!ticketNumber) return 'ticket.md';
+
+  // Sanitize the ticket number
+  const sanitized = ticketNumber
+    .replace(/[<>:"/\\|?*]/g, '-')
+    .replace(/\s+/g, '-')
+    .trim();
+
+  return `${sanitized}.md`;
 }
 
 // Check if URL is a Jira ticket page
