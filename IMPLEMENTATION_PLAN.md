@@ -110,21 +110,25 @@ Description content (HTML converted to Markdown)...
 ### Phase 1: Foundation & Core Extraction
 
 **Step 1.1**: Create manifest.json
+
 - Define Manifest V3 structure
 - Set permissions: `activeTab`, `scripting` only
 - Reference popup.html and icons
 
 **Step 1.2**: Create basic UI structure
+
 - `popup/popup.html` - Layout with filename display, textarea, Copy/Download buttons
 - `popup/popup.css` - Clean, readable styling
 - Create placeholder icons (simple colored squares for initial development)
 
 **Step 1.3**: Implement multi-strategy selector system
+
 - `content/selector-strategies.js` - Core selector fallback logic
 - Implement 5-priority cascading strategy
 - Export `extractField(fieldName)` function
 
 **Step 1.4**: Implement content script
+
 - `content/jira-extractor.js` - Main extraction logic
 - Use selector strategies to extract all fields
 - Return structured data object to popup
@@ -134,16 +138,19 @@ Description content (HTML converted to Markdown)...
 ### Phase 2: Markdown Generation & Display
 
 **Step 2.1**: Implement markdown generator
+
 - `lib/markdown-generator.js` - Convert data object to markdown
 - Generate YAML frontmatter
 - Convert HTML description to markdown (basic: strong→**, em→*, p→paragraphs)
 
 **Step 2.2**: Implement utility functions
+
 - `lib/utils.js` - Filename sanitization, URL validation
 - `isJiraTicketPage(url)` - Validate page type
 - `sanitizeFilename(ticketNumber)` - Safe filename generation
 
 **Step 2.3**: Complete popup orchestration
+
 - `popup/popup.js` - Full implementation
 - Check if on valid Jira page
 - Inject content scripts dynamically
@@ -156,23 +163,27 @@ Description content (HTML converted to Markdown)...
 ### Phase 3: User Actions & Polish
 
 **Step 3.1**: Implement Copy functionality
+
 - Use `navigator.clipboard.writeText()`
 - Add fallback using textarea selection + `document.execCommand('copy')`
 - Show "Copied!" success message
 
 **Step 3.2**: Implement Download functionality
+
 - Create Blob with markdown content
 - Generate download URL using `URL.createObjectURL()`
 - Trigger download with correct filename
 - Show "Downloaded!" success message
 
 **Step 3.3**: Error handling
+
 - Invalid page detection → show helpful message
 - Extraction failures → show error with troubleshooting tips
 - Permission errors → suggest page refresh
 - Partial data → show warning, continue with available data
 
 **Step 3.4**: UI polish
+
 - Loading states during extraction
 - Success/error feedback styling
 - Responsive design for popup window
@@ -183,17 +194,20 @@ Description content (HTML converted to Markdown)...
 ### Phase 4: Testing & Refinement
 
 **Step 4.1**: Create test fixtures
+
 - `tests/test-jira-cloud.html` - Mock Jira Cloud DOM structure
 - `tests/test-jira-datacenter.html` - Mock Data Center structure
 - `tests/test-cases.md` - Manual test checklist
 
 **Step 4.2**: Real-world testing
+
 - Test on actual Jira Cloud instances
 - Test on Jira Data Center instances (if available)
 - Identify failing selectors, add additional fallbacks
 - Test edge cases: empty descriptions, rich text, special characters
 
 **Step 4.3**: Documentation
+
 - `README.md` - Installation instructions, usage, troubleshooting
 - Document which Jira versions are tested/supported
 
@@ -220,8 +234,9 @@ Description content (HTML converted to Markdown)...
 ## Verification Checklist
 
 ### Development Verification
-- [ ] Extension loads in Chrome without errors
-- [ ] Popup opens when icon clicked
+
+- [x] Extension loads in Chrome without errors
+- [x] Popup opens when icon clicked
 - [ ] Content scripts inject successfully
 - [ ] Data extraction works on test Jira page
 - [ ] Markdown preview displays correctly
@@ -232,6 +247,7 @@ Description content (HTML converted to Markdown)...
 - [ ] HTML description converts to markdown
 
 ### Real-World Verification
+
 - [ ] Test on real Jira Cloud ticket (multiple instances if possible)
 - [ ] Test on real Jira Data Center ticket (if accessible)
 - [ ] Test with empty description
@@ -243,6 +259,7 @@ Description content (HTML converted to Markdown)...
 - [ ] Verify error messages are helpful
 
 ### Edge Cases
+
 - [ ] Ticket with missing optional fields still works
 - [ ] Invalid/inaccessible page shows clear error
 - [ ] Clipboard fallback works if API unavailable
@@ -251,6 +268,7 @@ Description content (HTML converted to Markdown)...
 ## Dependencies
 
 **None required** - The extension uses only browser APIs:
+
 - Chrome Extension APIs: `chrome.tabs`, `chrome.scripting`
 - Web APIs: `navigator.clipboard`, `URL`, `Blob`
 - DOM APIs: Standard selectors

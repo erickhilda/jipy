@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jipy - Jira to Markdown</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Jipy</h1>
+      <p class="subtitle">Jira to Markdown</p>
+    </header>
+
+    <div id="content">
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <p>Extracting ticket data...</p>
+      </div>
+
+      <div id="error" class="hidden message error-message">
+        <p id="error-text"></p>
+      </div>
+
+      <div id="success" class="hidden">
+        <div class="filename-display">
+          <label>Filename:</label>
+          <span id="filename">ticket.md</span>
+        </div>
+
+        <div class="preview-container">
+          <label>Markdown Preview:</label>
+          <textarea id="markdown-preview" readonly></textarea>
+        </div>
+
+        <div class="button-group">
+          <button id="copy-btn" class="btn btn-primary">
+            <span class="btn-text">Copy</span>
+            <span class="btn-feedback hidden">Copied!</span>
+          </button>
+          <button id="download-btn" class="btn btn-secondary">
+            <span class="btn-text">Download</span>
+            <span class="btn-feedback hidden">Downloaded!</span>
+          </button>
+        </div>
+
+        <div id="warning" class="hidden message warning-message">
+          <p id="warning-text"></p>
+        </div>
+      </div>
+
+      <div id="not-jira" class="hidden message info-message">
+        <p>Please open a Jira ticket page to use this extension.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
