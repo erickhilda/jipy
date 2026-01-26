@@ -237,14 +237,14 @@ Description content (HTML converted to Markdown)...
 
 - [x] Extension loads in Chrome without errors
 - [x] Popup opens when icon clicked
-- [ ] Content scripts inject successfully
-- [ ] Data extraction works on test Jira page
-- [ ] Markdown preview displays correctly
-- [ ] Copy button copies to clipboard
-- [ ] Download button downloads file with correct name
-- [ ] Filename format is `TICKET-123.md`
-- [ ] YAML frontmatter format matches spec
-- [ ] HTML description converts to markdown
+- [x] Content scripts inject successfully
+- [x] Data extraction works on test Jira page
+- [x] Markdown preview displays correctly
+- [x] Copy button copies to clipboard
+- [x] Download button downloads file with correct name
+- [x] Filename format is `TICKET-123.md`
+- [x] YAML frontmatter format matches spec
+- [x] HTML description converts to markdown
 
 ### Real-World Verification
 
