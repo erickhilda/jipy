@@ -44,7 +44,7 @@ A Chrome extension that extracts Jira ticket data and converts it to Markdown fo
 1. Open Chrome and navigate to `chrome://extensions/`
 2. Enable "Developer mode" (toggle in top right)
 3. Click "Load unpacked"
-4. Select this project directory: `/home/mindo152/Project/jipy`
+4. Select this project directory (where you cloned/downloaded this project)
 5. The extension should now appear in your extensions list
 
 ## Testing Current Milestone

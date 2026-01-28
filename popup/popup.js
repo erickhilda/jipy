@@ -72,7 +72,7 @@ async function extractAndDisplay() {
     }, markdown);
 
   } catch (err) {
-    console.error('Extraction error:', err);
+    // console.error('Extraction error:', err);
 
     // Provide helpful error messages
     if (err.message.includes('Cannot access')) {
@@ -102,7 +102,7 @@ async function injectAndExtract(tabId) {
     throw new Error('No data returned from extraction script');
 
   } catch (err) {
-    console.error('Script injection failed:', err);
+    // console.error('Script injection failed:', err);
     throw new Error('Failed to inject content scripts: ' + err.message);
   }
 }
@@ -285,7 +285,7 @@ async function handleCopy() {
 
     showButtonFeedback(elements.copyBtn, 'Copied!');
   } catch (err) {
-    console.error('Copy failed:', err);
+    // console.error('Copy failed:', err);
     showError('Failed to copy to clipboard');
   }
 }
@@ -312,7 +312,7 @@ function handleDownload() {
 
     showButtonFeedback(elements.downloadBtn, 'Downloaded!');
   } catch (err) {
-    console.error('Download failed:', err);
+    // console.error('Download failed:', err);
     showError('Failed to download file');
   }
 }

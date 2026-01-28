@@ -188,7 +188,7 @@ function extractField(fieldName) {
   const strategies = FIELD_STRATEGIES[fieldName];
 
   if (!strategies) {
-    console.warn(`No strategies defined for field: ${fieldName}`);
+    // console.warn(`No strategies defined for field: ${fieldName}`);
     return null;
   }
 
@@ -196,15 +196,15 @@ function extractField(fieldName) {
     try {
       const result = strategies[i]();
       if (result && result.length > 0) {
-        console.log(`Extracted ${fieldName} using strategy ${i + 1}:`, result);
+        // console.log(`Extracted ${fieldName} using strategy ${i + 1}:`, result);
         return result;
       }
     } catch (err) {
-      console.warn(`Strategy ${i + 1} failed for ${fieldName}:`, err);
+      // console.warn(`Strategy ${i + 1} failed for ${fieldName}:`, err);
     }
   }
 
-  console.warn(`All strategies failed for field: ${fieldName}`);
+  // console.warn(`All strategies failed for field: ${fieldName}`);
   return null;
 }
 

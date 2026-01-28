@@ -194,7 +194,7 @@
     const strategies = FIELD_STRATEGIES[fieldName];
 
     if (!strategies) {
-      console.warn(`No strategies defined for field: ${fieldName}`);
+      // console.warn(`No strategies defined for field: ${fieldName}`);
       return null;
     }
 
@@ -202,15 +202,15 @@
       try {
         const result = strategies[i]();
         if (result && result.length > 0) {
-          console.log(`Extracted ${fieldName} using strategy ${i + 1}:`, result);
+          // console.log(`Extracted ${fieldName} using strategy ${i + 1}:`, result);
           return result;
         }
       } catch (err) {
-        console.warn(`Strategy ${i + 1} failed for ${fieldName}:`, err);
+        // console.warn(`Strategy ${i + 1} failed for ${fieldName}:`, err);
       }
     }
 
-    console.warn(`All strategies failed for field: ${fieldName}`);
+    // console.warn(`All strategies failed for field: ${fieldName}`);
     return null;
   }
 
@@ -279,7 +279,7 @@
   // PART 2: JIRA DATA EXTRACTION
   // ============================================================================
 
-  console.log('Starting Jira data extraction...');
+  // console.log('Starting Jira data extraction...');
 
   const data = {
     // Required fields
@@ -306,7 +306,7 @@
   if (!data.description) missingFields.push('Description');
 
   if (missingFields.length > 0) {
-    console.error('Missing required fields:', missingFields);
+    // console.error('Missing required fields:', missingFields);
     return {
       success: false,
       error: `Failed to extract required fields: ${missingFields.join(', ')}`,
@@ -321,7 +321,7 @@
   if (!data.priority) warnings.push('Priority field not found');
   if (!data.assignee) warnings.push('Assignee field not found');
 
-  console.log('Extraction complete:', data);
+  // console.log('Extraction complete:', data);
 
   return {
     success: true,
