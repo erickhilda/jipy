@@ -187,11 +187,15 @@ function htmlToMarkdown(html) {
   markdown = markdown.replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*');
   markdown = markdown.replace(/<i[^>]*>(.*?)<\/i>/gi, '*$1*');
 
-  // Convert code
+  // Convert code (inline)
   markdown = markdown.replace(/<code[^>]*>(.*?)<\/code>/gi, '`$1`');
 
-  // Convert links
-  markdown = markdown.replace(/<a[^>]*href=["']([^"']*)["'][^>]*>(.*?)<\/a>/gi, '[$2]($1)');
+  // Convert links - use [\s\S] to match across newlines
+  markdown = markdown.replace(/<a[^>]*href=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, (match, url, text) => {
+    // Clean up any remaining HTML tags in link text
+    const cleanText = text.replace(/<[^>]+>/g, '').trim();
+    return `[${cleanText}](${url})`;
+  });
 
   // Convert lists
   markdown = markdown.replace(/<li[^>]*>(.*?)<\/li>/gi, '- $1\n');

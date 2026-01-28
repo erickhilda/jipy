@@ -20,6 +20,7 @@
     };
   }
 
+  console.log(extractField);
   const data = {
     // Required fields
     ticketNumber: extractField('ticketNumber'),

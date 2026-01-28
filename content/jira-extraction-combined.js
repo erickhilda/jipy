@@ -2,7 +2,7 @@
 // This file combines selector-strategies.js and jira-extractor.js into one file
 // to ensure they execute in the same context without timing issues
 
-(function() {
+(function () {
   'use strict';
 
   // ============================================================================
